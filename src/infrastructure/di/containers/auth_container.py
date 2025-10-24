@@ -29,7 +29,7 @@ class AuthContainer(DIContainer):
     
     def _setup_route_dependencies(self):
         import src.presentation.http.routes.auth_routes as auth_routes_module
-        auth_routes_module.get_auth_controller = lambda: self.auth_controller
+        auth_routes_module.set_auth_controller(self.auth_controller)
     
     def get_routes(self):
         return [auth_router]

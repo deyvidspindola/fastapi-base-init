@@ -1,10 +1,20 @@
 from fastapi import APIRouter, Response, Depends
 from src.presentation.http.controllers.health_controller import HealthController
 
-# Dependency injection será configurada no container
+# Variável global para o controller (será configurada pelo DI)
+_health_controller: HealthController = None
+
 def get_health_controller() -> HealthController:
-    # Será implementado no container
-    pass
+    """Obtém controller via DI lazy loading"""
+    global _health_controller
+    if _health_controller is None:
+        raise NotImplementedError("Controller não configurado pelo DI")
+    return _health_controller
+
+def set_health_controller(controller: HealthController):
+    """Configura o controller (chamado pelo container DI)"""
+    global _health_controller
+    _health_controller = controller
 
 router = APIRouter(prefix="/health", tags=["health"])
 
