@@ -1,0 +1,16 @@
+__pycache__/
+.env
+/venv/
+.DS_Store
+*.pyc
+.idea/
+.vscode/
+node_modules/
+dist/
+build/
+*.log
+coverage/
+*.sqlite3
+*.egg-info/
+.pytest_cache/
+.venv/

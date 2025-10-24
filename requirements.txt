@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+loguru
+PyJWT
+python-jose[cryptography]
+pytest
+pytest-asyncio
+httpx

@@ -1,0 +1,18 @@
+# Configuração do pytest
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q --strict-markers"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "unit: marks tests as unit tests",
+    "integration: marks tests as integration tests", 
+    "e2e: marks tests as end-to-end tests",
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+
+# Para rodar apenas testes unitários: pytest -m unit
+# Para rodar apenas testes de integração: pytest -m integration  
+# Para excluir testes lentos: pytest -m "not slow"
